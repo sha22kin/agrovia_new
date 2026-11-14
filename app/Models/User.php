@@ -258,6 +258,16 @@ class User extends Authenticatable
         return $this->hasOne(ExpertProfile::class);
     }
 
+    // Registers farmers in the field and sends their profiles to the admin for approval.
+    public function isRepresentative(): bool
+    {
+        return (bool) $this->representative;
+    }
+
+    public function farmers(){
+        return $this->hasMany(Farmer::class, 'representative_id');
+    }
+
     public function isSeller(): bool
     {
         return $this->sellerCache ??= ($this->business || $this->myListings()->where('status','<>','temp')->exists());
@@ -265,7 +275,7 @@ class User extends Authenticatable
 
     public function isBuyer(): bool
     {
-        return $this->customer && !$this->isAdmin() && !$this->isExpert() && !$this->isSeller();
+        return $this->customer && !$this->isAdmin() && !$this->isExpert() && !$this->isRepresentative() && !$this->isSeller();
     }
 
     public function hasDashboardRole(string $role): bool
@@ -273,6 +283,7 @@ class User extends Authenticatable
         return match ($role) {
             'admin' => $this->isAdmin(),
             'expert' => $this->isExpert(),
+            'representative' => $this->isRepresentative(),
             'seller' => $this->isSeller(),
             'buyer' => $this->isBuyer(),
             default => (bool) $this->getAttribute($role),
@@ -400,6 +411,7 @@ class User extends Authenticatable
         return match (true) {
             $this->isAdmin() => 'Admin Panel',
             $this->isExpert() => 'Expert Dashboard',
+            $this->isRepresentative() => 'Representative Dashboard',
             $this->isSeller() => 'Seller Dashboard',
             default => 'My Dashboard',
         };
@@ -413,6 +425,9 @@ class User extends Authenticatable
         }
         if ($this->isExpert()) {
             return 'expert.dashboard';
+        }
+        if ($this->isRepresentative()) {
+            return 'representative.dashboard';
         }
         if ($this->isSeller()) {
             return 'seller.dashboard';

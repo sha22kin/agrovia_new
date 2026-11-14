@@ -83,11 +83,31 @@
 
 ---
 
+## ৬. Representative ড্যাশবোর্ড (নভেম্বর ২০২৬)
+
+মাঠপর্যায়ের প্রতিনিধি (representative) কৃষকের প্রোফাইল তৈরি করে admin-এর কাছে অনুমোদনের জন্য পাঠান।
+
+- **নতুন role:** admin → Users → user edit পেজে **"Representative"** টিক দিলে ঐ user representative হয়
+- **লগইন পেজ:** `/representative/login`। লগইনের পর সরাসরি representative ড্যাশবোর্ডে যায়
+- **Dashboard:** মোট কৃষক, Pending, Approved, Rejected, Changes Requested (গত মাসের তুলনাসহ), শেষ ৭ দিনের submission চার্ট, Quick Actions আর সাম্প্রতিক submission
+- **Farmer List:** status আর জেলা অনুযায়ী ফিল্টার, নাম/ফোন দিয়ে খোঁজা, admin-এর নোট তালিকাতেই দেখায়
+- **Add New Farmer / Edit:** ব্যক্তিগত তথ্য, ছবি, জেলা → উপজেলা (জেলা বাছলে উপজেলা আসে), ইউনিয়ন, গ্রাম, জমি (ডেসিমেল), চাষের ধরন। একই ফোন নম্বরে দুবার কৃষক যোগ করা যায় না
+- **Farmer Profile:** Overview, Land & Farming, Submission History ট্যাব; স্ট্যাটাস বক্স; Print Profile
+- **Submission History:** সব submission-এর তালিকা; চোখের আইকনে টাইমলাইন (Submission Created → Admin Review → Profile Created) আর পাঠানো তথ্য
+- **Admin → Farmer Submissions:** Approve, Reject বা Request changes (নোটসহ)। সাইডবারে pending সংখ্যা দেখায়
+- কোনো প্রোফাইল এডিট করলে আবার অনুমোদনের জন্য যায়। এক representative অন্যজনের কৃষক দেখতে বা এডিট করতে পারেন না
+- নতুন টেবিল: `farmers`, `farmer_submissions`; `users` টেবিলে `representative` কলাম
+- Terminal ছাড়া database আপডেটের জন্য: `database/sql/2026_11_representative_dashboard.sql`
+- লগইন পেজের ছবি Pexels থেকে নেওয়া (ক্রেডিট ছাড়াই ব্যবহারযোগ্য)
+
+---
+
 ## পরীক্ষা
 - সব PHP ফাইল আর ৩১১টা Blade view-এ PHP 8.2 ও 8.4 দুটোতেই কোনো syntax ভুল নেই
 - guest, admin, buyer, seller আর expert হিসেবে ১৬৬টা পেজ request, কোনো 500 error নেই
 - চ্যাটের ১৪টা ব্রাউজার টেস্ট (buyer ও seller দুটো আলাদা Chrome-এ) পাস
 - GitHub থেকে নতুন clone করে PHP 8.2-এ `composer install` চালালে app চালু হয়, `php artisan optimize` পাস করে
+- Representative: ব্রাউজারে লগইন → কৃষক যোগ → admin-এর approve/reject/changes → এডিট করে আবার পাঠানো → ইতিহাস, পুরো flow টেস্ট করা। guest, admin, buyer, seller, expert আর representative হিসেবে ৩৫১টা পেজ request, কোনো 500 error নেই
 
 ---
 

@@ -134,6 +134,10 @@
          <li class=" nav-item {{Request::is('admin/enquiries*')? 'active' : ''}}"><a href="{{route('admin.enquiries')}}"><i class="fas fa-bullhorn"></i><span class="menu-title">Buyer Enquiries</span>@if($pendingEnquiries)<span class="badge badge-pill badge-warning float-right mr-2">{{$pendingEnquiries}}</span>@endif</a>
          </li>
 
+         @php $pendingFarmers = \App\Models\FarmerSubmission::where('status','pending')->count(); @endphp
+         <li class=" nav-item {{Request::is('admin/farmer-submissions*')? 'active' : ''}}"><a href="{{route('admin.farmerSubmissions')}}"><i class="fas fa-user-check"></i><span class="menu-title">Farmer Submissions</span>@if($pendingFarmers)<span class="badge badge-pill badge-warning float-right mr-2">{{$pendingFarmers}}</span>@endif</a>
+         </li>
+
          <li class=" nav-item {{Request::is('admin/market-prices*')? 'active' : ''}}"><a href="{{route('admin.marketPrices')}}"><i class="fas fa-chart-line"></i><span class="menu-title">Market Prices</span></a>
          </li>
 

@@ -2571,6 +2571,8 @@ class AdminController extends Controller
 
           // Expert: the flag gives the expert dashboard; verified shows the badge on it.
           $user->expert=$r->expert?true:false;
+          // Representative: registers farmers for approval (Farmer Submissions).
+          $user->representative=$r->representative?true:false;
           $user->save();
           if($user->expert){
               $expertProfile =\App\Models\ExpertProfile::forUser($user->id);

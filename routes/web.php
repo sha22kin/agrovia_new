@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\MenusController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\MarketPricesController;
 use App\Http\Controllers\Admin\EnquiriesController;
+use App\Http\Controllers\Admin\FarmerSubmissionsController;
+use App\Http\Controllers\Representative\RepresentativeController;
 
 Route::get('/',[WelcomeController::class,'index'])->name('index');
 Route::get('/image-view',[WelcomeController::class,'imageView'])->name('imageView');
@@ -190,6 +192,25 @@ Route::group(['prefix'=>'expert', 'as'=>'expert.','middleware'=>['auth','role:ex
 
 });
 
+// Representative Route Group Start
+// The login page posts to the normal login; it only looks like the representative app.
+Route::get('/representative/login',[RepresentativeController::class,'login'])->name('representative.login');
+
+Route::group(['prefix'=>'representative', 'as'=>'representative.','middleware'=>['auth','role:representative']], function(){
+
+    Route::get('/dashboard',[RepresentativeController::class,'dashboard'])->name('dashboard');
+    Route::get('/farmers',[RepresentativeController::class,'farmers'])->name('farmers');
+    Route::any('/farmers/create',[RepresentativeController::class,'farmerForm'])->name('farmerCreate');
+    Route::any('/farmers/{id}/edit',[RepresentativeController::class,'farmerForm'])->whereNumber('id')->name('farmerEdit');
+    Route::get('/farmers/{id}',[RepresentativeController::class,'farmerView'])->whereNumber('id')->name('farmerView');
+    Route::get('/geo/upazilas/{district}',[RepresentativeController::class,'upazilas'])->whereNumber('district')->name('upazilas');
+    Route::get('/submissions',[RepresentativeController::class,'submissions'])->name('submissions');
+    Route::get('/submissions/{id}',[RepresentativeController::class,'submissionView'])->whereNumber('id')->name('submissionView');
+    Route::any('/profile',[RepresentativeController::class,'profile'])->name('profile');
+
+});
+// Representative Route Group End
+
 // Old single customer dashboard URLs, they redirect to the buyer/seller dashboard.
 Route::group(['prefix'=>'customer', 'as'=>'customer.','middleware'=>['auth']], function(){
 
@@ -283,6 +304,10 @@ Route::get('/enquiries',[EnquiriesController::class,'index'])->name('enquiries')
 Route::post('/enquiries/{id}/approve',[EnquiriesController::class,'approve'])->name('enquiriesApprove');
 Route::post('/enquiries/{id}/reject',[EnquiriesController::class,'reject'])->name('enquiriesReject');
 // Buyer Enquiries End
+
+// Farmer profiles sent by representatives
+Route::get('/farmer-submissions',[FarmerSubmissionsController::class,'index'])->name('farmerSubmissions');
+Route::post('/farmer-submissions/{id}/review',[FarmerSubmissionsController::class,'review'])->name('farmerSubmissionsReview');
 
 // Market Prices Route
 Route::get('/market-prices',[MarketPricesController::class,'index'])->name('marketPrices');

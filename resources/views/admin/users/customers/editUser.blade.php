@@ -207,6 +207,15 @@
                                 </div>
                                 <div class="col-xl-6 col-lg-6 col-md-12">
                                     <div class="form-group">
+                                        <label for="representative">Representative</label>
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" name="representative" id="representative" {{$user->representative?'checked':''}}/>
+                                            <label class="custom-control-label" for="representative">Is a Representative (registers farmers; logs in at /representative/login)</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-6 col-lg-6 col-md-12">
+                                    <div class="form-group">
                                         <label for="created_at">Join Date</label>
                                         <input type="date" name="created_at" value="{{$user->created_at?$user->created_at->format('Y-m-d'):old('created_at')}}" class="form-control {{$errors->has('created_at')?'error':''}}">
                                     </div>
