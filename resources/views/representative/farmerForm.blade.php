@@ -26,7 +26,7 @@
     @csrf
 
     <div class="rp-section">
-        <h6>Personal Information</h6>
+        <h6><i class="fa-solid fa-user"></i>Personal Information</h6>
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="rp-label" for="name">Full Name <span class="req">*</span></label>
@@ -71,7 +71,7 @@
     </div>
 
     <div class="rp-section">
-        <h6>Address Information</h6>
+        <h6><i class="fa-solid fa-location-dot"></i>Address Information</h6>
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="rp-label" for="district">District <span class="req">*</span></label>
@@ -105,7 +105,7 @@
     </div>
 
     <div class="rp-section">
-        <h6>Additional Information</h6>
+        <h6><i class="fa-solid fa-seedling"></i>Land &amp; Farming</h6>
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="rp-label" for="land_holding">Land Holding (Decimal)</label>

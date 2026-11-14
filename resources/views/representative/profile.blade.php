@@ -27,7 +27,7 @@
             @csrf
             <input type="hidden" name="action" value="details">
             <div class="rp-section">
-                <h6>Account Details</h6>
+                <h6><i class="fa-solid fa-id-card"></i>Account Details</h6>
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="rp-label" for="name">Full Name <span class="req">*</span></label>
@@ -57,7 +57,7 @@
             @csrf
             <input type="hidden" name="action" value="password">
             <div class="rp-section">
-                <h6>Change Password</h6>
+                <h6><i class="fa-solid fa-lock"></i>Change Password</h6>
                 <div class="row g-3">
                     <div class="col-md-4">
                         <label class="rp-label" for="current_password">Current Password</label>

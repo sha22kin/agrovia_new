@@ -114,16 +114,10 @@ class RepresentativeController extends Controller
         $counts =Farmer::where('representative_id',$me)->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total','status');
         $total =$counts->sum();
 
-        // New farmers per status this month against last month, for the small trend under each card.
-        $monthly =fn ($from,$to) => Farmer::where('representative_id',$me)->whereBetween('created_at',[$from,$to])
+        // Farmers added this month, per status, for the small "+3 this month" under each card.
+        $thisMonth =Farmer::where('representative_id',$me)->where('created_at','>=',now()->startOfMonth())
             ->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total','status');
-        $thisMonth =$monthly(now()->startOfMonth(),now());
-        $lastMonth =$monthly(now()->subMonthNoOverflow()->startOfMonth(),now()->subMonthNoOverflow()->endOfMonth());
-        $trend =function ($status=null) use ($thisMonth,$lastMonth){
-            $now =$status ? ($thisMonth[$status] ?? 0) : $thisMonth->sum();
-            $before =$status ? ($lastMonth[$status] ?? 0) : $lastMonth->sum();
-            return $before ? (int) round(($now-$before)/$before*100) : ($now ? 100 : 0);
-        };
+        $trend =fn ($status=null) => (int) ($status ? ($thisMonth[$status] ?? 0) : $thisMonth->sum());
 
         $cards =[
             ['Total Farmers','fa-users','green',$total,$trend()],

@@ -16,6 +16,7 @@
 <div class="rp-head"><div><h1>Farmer Profile</h1></div></div>
 
 <div class="rp-card mb-4">
+    <div class="rp-profile-cover"></div>
     <div class="rp-profile-head">
         @include('representative.partials.avatar', ['farmer' => $farmer, 'class' => 'lg'])
         <div class="flex-grow-1">
@@ -40,6 +41,7 @@
         <div class="rp-tab active" id="tab-overview">
             <div class="rp-card rp-card-pad">
                 <h3 class="rp-card-title">Basic Information</h3>
+                <div class="rp-info-grid">
                 @foreach ($rows([
                     'Name' => $farmer->name,
                     'Phone' => $farmer->phone,
@@ -53,12 +55,14 @@
                 ]) as [$label, $value])
                 <div class="rp-info-row"><span>{{ $label }}</span><b>{{ $value }}</b></div>
                 @endforeach
+                </div>
             </div>
         </div>
 
         <div class="rp-tab" id="tab-land">
             <div class="rp-card rp-card-pad">
                 <h3 class="rp-card-title">Land &amp; Farming</h3>
+                <div class="rp-info-grid">
                 @foreach ($rows([
                     'Land Holding' => $farmer->landLabel(),
                     'Farming Type' => $farmer->farming_type,
@@ -69,6 +73,7 @@
                 ]) as [$label, $value])
                 <div class="rp-info-row"><span>{{ $label }}</span><b>{{ $value }}</b></div>
                 @endforeach
+                </div>
             </div>
         </div>
 
@@ -113,9 +118,9 @@
 
         <div class="rp-card rp-card-pad rp-quick rp-no-print">
             <h3 class="rp-card-title">Quick Actions</h3>
-            <a href="#" data-tab-link="history"><span class="ico"><i class="fa-solid fa-clock-rotate-left"></i></span>View Submission History<i class="fa-solid fa-chevron-right"></i></a>
-            <a href="{{ route('representative.farmerEdit', $farmer->id) }}"><span class="ico"><i class="fa-solid fa-pen"></i></span>Edit Profile<i class="fa-solid fa-chevron-right"></i></a>
-            <a href="#" onclick="window.print();return false;"><span class="ico"><i class="fa-solid fa-print"></i></span>Print Profile<i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#" data-tab-link="history"><span class="ico"><i class="fa-solid fa-clock-rotate-left"></i></span><span class="txt"><b>Submission History</b><small>Every time it was sent</small></span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="{{ route('representative.farmerEdit', $farmer->id) }}"><span class="ico"><i class="fa-solid fa-pen"></i></span><span class="txt"><b>Edit Profile</b><small>Saving sends it for approval</small></span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#" onclick="window.print();return false;"><span class="ico"><i class="fa-solid fa-print"></i></span><span class="txt"><b>Print Profile</b><small>Print or save as PDF</small></span><i class="fa-solid fa-chevron-right"></i></a>
         </div>
     </div>
 </div>

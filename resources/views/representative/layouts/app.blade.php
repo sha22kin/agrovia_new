@@ -34,18 +34,31 @@
         <img src="{{ asset(general()->favicon()) }}" alt="">
         <span>{{ general()->title ?: 'Agroviea' }}</span>
     </a>
+    <div class="rp-nav-label">Main menu</div>
     <nav class="rp-nav">
         @foreach ($nav as [$url, $icon, $label, $active])
-        <a href="{{ $url }}" class="{{ $active ? 'active' : '' }}"><i class="fa-solid {{ $icon }}"></i>{{ $label }}</a>
+        <a href="{{ $url }}" class="{{ $active ? 'active' : '' }}">
+            <i class="fa-solid {{ $icon }}"></i>{{ $label }}
+            @if ($label == 'Farmers' && $waiting)<span class="count" title="Rejected or need changes">{{ $waiting > 99 ? '99+' : $waiting }}</span>@endif
+        </a>
         @endforeach
+
+        @unless (request()->routeIs('representative.farmerCreate'))
+        <div class="rp-side-cta">
+            <b>Met a new farmer?</b>
+            <small>Register them now and send the profile for approval.</small>
+            <a href="{{ route('representative.farmerCreate') }}"><i class="fa-solid fa-plus"></i> Add Farmer</a>
+        </div>
+        @endunless
     </nav>
-    <div class="rp-nav rp-nav-foot">
+    <div class="rp-side-user">
+        <img src="{{ $avatar }}" alt="">
+        <div><b>{{ $authUser->name }}</b><small>Representative</small></div>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</button>
+            <button type="submit" title="Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
         </form>
-    </div>
-</aside>
+    </div></aside>
 <div class="rp-backdrop" id="rpBackdrop"></div>
 
 <div class="rp-body">
