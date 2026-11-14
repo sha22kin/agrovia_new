@@ -134,8 +134,12 @@
          <li class=" nav-item {{Request::is('admin/enquiries*')? 'active' : ''}}"><a href="{{route('admin.enquiries')}}"><i class="fas fa-bullhorn"></i><span class="menu-title">Buyer Enquiries</span>@if($pendingEnquiries)<span class="badge badge-pill badge-warning float-right mr-2">{{$pendingEnquiries}}</span>@endif</a>
          </li>
 
+         @php $waitingReps = \App\Models\User::where('representative',1)->whereNull('representative_approved_at')->count(); @endphp
+         <li class=" nav-item {{Request::is('admin/representatives*')? 'active' : ''}}"><a href="{{route('admin.representatives',$waitingReps?['tab'=>'pending']:[])}}"><i class="fas fa-user-tie"></i><span class="menu-title">Representatives</span>@if($waitingReps)<span class="badge badge-pill badge-warning float-right mr-2">{{$waitingReps}}</span>@endif</a>
+         </li>
+
          @php $pendingFarmers = \App\Models\FarmerSubmission::where('status','pending')->count(); @endphp
-         <li class=" nav-item {{Request::is('admin/farmer-submissions*')? 'active' : ''}}"><a href="{{route('admin.farmerSubmissions')}}"><i class="fas fa-user-check"></i><span class="menu-title">Farmer Submissions</span>@if($pendingFarmers)<span class="badge badge-pill badge-warning float-right mr-2">{{$pendingFarmers}}</span>@endif</a>
+         <li class=" nav-item {{Request::is('admin/farmer-submissions*')? 'active' : ''}}"><a href="{{route('admin.farmerSubmissions')}}"><i class="fas fa-user-check"></i><span class="menu-title">Farmer Reviews</span>@if($pendingFarmers)<span class="badge badge-pill badge-warning float-right mr-2">{{$pendingFarmers}}</span>@endif</a>
          </li>
 
          <li class=" nav-item {{Request::is('admin/market-prices*')? 'active' : ''}}"><a href="{{route('admin.marketPrices')}}"><i class="fas fa-chart-line"></i><span class="menu-title">Market Prices</span></a>

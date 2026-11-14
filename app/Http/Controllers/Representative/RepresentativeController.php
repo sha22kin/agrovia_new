@@ -16,11 +16,96 @@ use Illuminate\Validation\Rule;
 // ever sees the farmers they registered.
 class RepresentativeController extends Controller
 {
+    public function __construct(){
+        // Until the admin approves a representative who signed up, every page shows the waiting page.
+        $this->middleware(function ($request, $next){
+            $user =Auth::user();
+            if($user && $user->isRepresentative() && !$user->isApprovedRepresentative() && !$request->routeIs('representative.pending')){
+                return redirect()->route('representative.pending');
+            }
+            return $next($request);
+        })->except(['login','register']);
+    }
+
     public function login(){
         if(Auth::check()){
             return redirect(dashboardUrl());
         }
         return view('representative.login');
+    }
+
+    // Anyone can apply to be a representative; the admin approves them (Admin\RepresentativesController).
+    public function register(Request $r){
+        if(Auth::check()){
+            return redirect(dashboardUrl());
+        }
+
+        if($r->isMethod('post')){
+            $r->merge([
+                'name' => trim(preg_replace('/\s+/',' ',(string) $r->name)),
+                'email' => trim((string) $r->email),
+                'mobile' => $this->normalizePhone($r->mobile),
+            ]);
+            $r->validate([
+                'name' => 'required|string|max:100',
+                'mobile' => ['required','regex:/^01[3-9]\d{8}$/','unique:users,mobile'],
+                'email' => 'required|email|max:100|unique:users,email',
+                'gender' => ['nullable',Rule::in(Farmer::GENDERS)],
+                'district' => ['required',Rule::exists('countries','id')->where('type',3)],
+                'upazila' => ['required',Rule::exists('countries','id')->where('type',4)->where('parent_id',(int) $r->district)],
+                'address' => 'nullable|string|max:191',
+                'password' => 'required|string|min:8|max:100|confirmed',
+                'terms' => 'accepted',
+            ],[
+                'mobile.regex' => 'Enter an 11 digit Bangladeshi mobile number, like 01712345678.',
+                'mobile.unique' => 'This phone number is already registered. Please login instead.',
+                'email.unique' => 'This email is already registered. Please login instead.',
+                'upazila.exists' => 'Select an upazila of the chosen district.',
+                'terms.accepted' => 'Please confirm that the information is correct.',
+            ]);
+
+            $user =new \App\Models\User();
+            $user->name =$r->name;
+            $user->email =$r->email;
+            $user->mobile =$r->mobile;
+            $user->gender =$r->gender ?: null;
+            $user->district =(int) $r->district;
+            $user->city =(int) $r->upazila;
+            $user->division =Country::where('id',(int) $r->district)->value('parent_id');
+            $user->address_line1 =trim((string) $r->address) ?: null;
+            $user->password =Hash::make($r->password);
+            $user->customer =false;
+            $user->representative =true;
+            $user->status =true;
+            // The admin checks the person before approving, so no email code is asked for.
+            $user->email_verified_at =now();
+            $user->verify_code_status =1;
+            $user->save();
+
+            Auth::login($user);
+            $r->session()->regenerate();
+
+            return redirect()->route('representative.pending');
+        }
+
+        $districts =Country::where('type',3)->orderBy('name')->get(['id','name']);
+        $upazilas =old('district') ? Country::where('type',4)->where('parent_id',old('district'))->orderBy('name')->get(['id','name']) : collect();
+
+        return view('representative.register',compact('districts','upazilas'));
+    }
+
+    // Shown to a representative the admin has not approved (yet).
+    public function pending(){
+        $user =Auth::user();
+        if($user->isApprovedRepresentative()){
+            return redirect()->route('representative.dashboard');
+        }
+        return view('representative.pending',compact('user'));
+    }
+
+    // Upazilas of a district for the sign-up form (no login needed).
+    public function registerUpazilas($district){
+        return $this->upazilas($district);
     }
 
     public function dashboard(){

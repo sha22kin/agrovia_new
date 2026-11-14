@@ -94,7 +94,11 @@
 - **Add New Farmer / Edit:** ব্যক্তিগত তথ্য, ছবি, জেলা → উপজেলা (জেলা বাছলে উপজেলা আসে), ইউনিয়ন, গ্রাম, জমি (ডেসিমেল), চাষের ধরন। একই ফোন নম্বরে দুবার কৃষক যোগ করা যায় না
 - **Farmer Profile:** Overview, Land & Farming, Submission History ট্যাব; স্ট্যাটাস বক্স; Print Profile
 - **Submission History:** সব submission-এর তালিকা; চোখের আইকনে টাইমলাইন (Submission Created → Admin Review → Profile Created) আর পাঠানো তথ্য
-- **Admin → Farmer Submissions:** Approve, Reject বা Request changes (নোটসহ)। সাইডবারে pending সংখ্যা দেখায়
+- **Admin → Farmer Reviews:** Approve, Reject বা Request changes (নোটসহ)। সাইডবারে pending সংখ্যা দেখায়
+- **নিজে নিজে register:** `/representative/register`-এ যে কেউ representative হতে আবেদন করতে পারে (নাম, ফোন, ইমেইল, কাজের জেলা/উপজেলা, password)। admin approve না করা পর্যন্ত শুধু "Waiting for Approval" পেজ দেখায়, কৃষক যোগ করতে পারে না
+- **Admin → Representatives:** Active / Waiting for Approval / All তালিকা; প্রত্যেকের ফোন, এলাকা আর কৃষকের সংখ্যা (মোট, approved, pending); Approve আর Suspend
+- **View → Representative Profile:** পূর্ণ তথ্য (ফোন, ইমেইল, বিভাগ/জেলা/উপজেলা, ঠিকানা, register আর approve-এর তারিখ, শেষ submission), status অনুযায়ী কৃষকের হিসাব, কৃষকের তালিকা (খোঁজা যায়) আর সাম্প্রতিক submission
+- admin নিজে কাউকে "Representative" টিক দিলে সে সাথে সাথে approved হয়
 - কোনো প্রোফাইল এডিট করলে আবার অনুমোদনের জন্য যায়। এক representative অন্যজনের কৃষক দেখতে বা এডিট করতে পারেন না
 - নতুন টেবিল: `farmers`, `farmer_submissions`; `users` টেবিলে `representative` কলাম
 - Terminal ছাড়া database আপডেটের জন্য: `database/sql/2026_11_representative_dashboard.sql`

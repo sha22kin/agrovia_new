@@ -4,11 +4,14 @@
 --   2026_11_14_000001_add_representative_to_users_table
 --   2026_11_14_000002_create_farmers_table
 --   2026_11_14_000003_create_farmer_submissions_table
+--   2026_11_14_000004_add_representative_approved_at_to_users_table
 -- If `php artisan migrate` works on the server, use that instead and do not import this file.
 -- Importing it a second time fails with "Duplicate column name": the changes are already there.
 
 -- Representative role (the admin ticks it on the user's edit page)
 ALTER TABLE `users` ADD `representative` tinyint(1) NOT NULL DEFAULT '0' AFTER `expert`;
+-- People who sign up as representatives work only after the admin approves them
+ALTER TABLE `users` ADD `representative_approved_at` timestamp NULL AFTER `representative`;
 
 -- Farmers a representative registers
 CREATE TABLE `farmers` (
@@ -51,12 +54,13 @@ ALTER TABLE `farmer_submissions` ADD INDEX `farmer_submissions_farmer_id_index`(
 ALTER TABLE `farmer_submissions` ADD INDEX `farmer_submissions_representative_id_index`(`representative_id`);
 ALTER TABLE `farmer_submissions` ADD INDEX `farmer_submissions_status_index`(`status`);
 
--- Record the three migrations as done, so a later `php artisan migrate` skips them
+-- Record the four migrations as done, so a later `php artisan migrate` skips them
 INSERT INTO `migrations` (`migration`, `batch`)
 SELECT m.migration, (SELECT COALESCE(MAX(`batch`), 0) + 1 FROM `migrations`)
 FROM (
   SELECT '2026_11_14_000001_add_representative_to_users_table' AS migration
   UNION ALL SELECT '2026_11_14_000002_create_farmers_table'
   UNION ALL SELECT '2026_11_14_000003_create_farmer_submissions_table'
+  UNION ALL SELECT '2026_11_14_000004_add_representative_approved_at_to_users_table'
 ) m
 WHERE m.migration NOT IN (SELECT `migration` FROM `migrations`);

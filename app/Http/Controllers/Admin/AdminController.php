@@ -2576,6 +2576,10 @@ class AdminController extends Controller
           $user->expert=$r->expert?true:false;
           // Representative: registers farmers for approval (Farmer Submissions).
           $user->representative=$r->representative?true:false;
+          // Ticked by the admin: approved at once (sign-ups wait in Representatives).
+          if($user->representative && !$user->representative_approved_at){
+              $user->representative_approved_at=Carbon::now();
+          }
           $user->save();
           if($user->expert){
               $expertProfile =\App\Models\ExpertProfile::forUser($user->id);

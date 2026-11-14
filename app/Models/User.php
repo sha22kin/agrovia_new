@@ -93,6 +93,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'verify_code_expires_at' => 'datetime',
+        'representative_approved_at' => 'datetime',
     ];
 
 
@@ -262,6 +263,12 @@ class User extends Authenticatable
     public function isRepresentative(): bool
     {
         return (bool) $this->representative;
+    }
+
+    // A representative who signed up waits for the admin before they can register farmers.
+    public function isApprovedRepresentative(): bool
+    {
+        return $this->isRepresentative() && $this->representative_approved_at !== null;
     }
 
     public function farmers(){

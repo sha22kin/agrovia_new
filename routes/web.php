@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\MarketPricesController;
 use App\Http\Controllers\Admin\EnquiriesController;
 use App\Http\Controllers\Admin\FarmerSubmissionsController;
+use App\Http\Controllers\Admin\RepresentativesController;
 use App\Http\Controllers\Representative\RepresentativeController;
 
 Route::get('/',[WelcomeController::class,'index'])->name('index');
@@ -195,9 +196,12 @@ Route::group(['prefix'=>'expert', 'as'=>'expert.','middleware'=>['auth','role:ex
 // Representative Route Group Start
 // The login page posts to the normal login; it only looks like the representative app.
 Route::get('/representative/login',[RepresentativeController::class,'login'])->name('representative.login');
+Route::any('/representative/register',[RepresentativeController::class,'register'])->name('representative.register');
+Route::get('/representative/register/upazilas/{district}',[RepresentativeController::class,'registerUpazilas'])->whereNumber('district')->name('representative.registerUpazilas');
 
 Route::group(['prefix'=>'representative', 'as'=>'representative.','middleware'=>['auth','role:representative']], function(){
 
+    Route::get('/pending',[RepresentativeController::class,'pending'])->name('pending');
     Route::get('/dashboard',[RepresentativeController::class,'dashboard'])->name('dashboard');
     Route::get('/farmers',[RepresentativeController::class,'farmers'])->name('farmers');
     Route::any('/farmers/create',[RepresentativeController::class,'farmerForm'])->name('farmerCreate');
@@ -308,6 +312,11 @@ Route::post('/enquiries/{id}/reject',[EnquiriesController::class,'reject'])->nam
 // Farmer profiles sent by representatives
 Route::get('/farmer-submissions',[FarmerSubmissionsController::class,'index'])->name('farmerSubmissions');
 Route::post('/farmer-submissions/{id}/review',[FarmerSubmissionsController::class,'review'])->name('farmerSubmissionsReview');
+
+// Representatives: approve sign-ups, see each one's farmers
+Route::get('/representatives',[RepresentativesController::class,'index'])->name('representatives');
+Route::get('/representatives/{id}',[RepresentativesController::class,'show'])->whereNumber('id')->name('representativeView');
+Route::post('/representatives/{id}/{action}',[RepresentativesController::class,'action'])->whereNumber('id')->whereIn('action',['approve','suspend'])->name('representativeAction');
 
 // Market Prices Route
 Route::get('/market-prices',[MarketPricesController::class,'index'])->name('marketPrices');

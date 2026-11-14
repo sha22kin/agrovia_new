@@ -55,7 +55,7 @@
             <button type="submit" class="rp-btn rp-btn-primary" style="width:100%;height:46px;">Login</button>
 
             <p style="margin:22px 0 0;text-align:center;color:var(--rp-muted);font-size:13px;">
-                Not a representative? <a href="{{ route('pageView', 'contact-us') }}" style="font-weight:600;text-decoration:none;">Contact Admin</a>
+                Not a representative yet? <a href="{{ route('representative.register') }}" style="font-weight:600;text-decoration:none;">Register here</a>
             </p>
         </form>
     </div>
