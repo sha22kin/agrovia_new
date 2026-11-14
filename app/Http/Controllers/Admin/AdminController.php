@@ -2513,9 +2513,12 @@ class AdminController extends Controller
           $user->email =$r->email;
           $user->password_show=$password;
           $user->password=Hash::make($password);
+          // The admin made the account, so it needs no email code at its first login (e.g. a representative).
+          $user->email_verified_at=Carbon::now();
+          $user->verify_code_status=1;
           $user->save();
         }
-        
+
         return redirect()->route('admin.usersCustomerAction',['edit',$user->id]);
       }
       //Add New User End
