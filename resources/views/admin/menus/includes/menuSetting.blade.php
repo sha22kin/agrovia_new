@@ -5,6 +5,10 @@
         <option value="">Select Location</option>
         <option value="Top Header" >Top Header</option>
         <option value="Header Menus" >Header Menus</option>
+        <option value="Footer Quick Links" >Footer Quick Links</option>
+        <option value="Footer Company" >Footer Company</option>
+        <option value="Footer Support" >Footer Support</option>
+        <option value="Footer Bottom" >Footer Bottom</option>
         <option value="Footer Two" >Footer Two</option>
         <option value="Footer Three" >Footer Three</option>
     </select>

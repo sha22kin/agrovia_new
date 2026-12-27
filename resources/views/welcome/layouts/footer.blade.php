@@ -1,3 +1,23 @@
+@php
+  // Everything of the footer comes from the admin panel. General Setting: logo, about text, phone, email, address
+  // and copyright. Social Setting: the icons. Menus: the link columns and the links at the very bottom.
+  $site = general();
+  $footPhone = trim((string) $site->mobile);
+  $footEmail = trim((string) $site->email);
+  $footAddress = trim((string) $site->address_one);
+  $addressTwo = trim((string) $site->address_two);
+  if ($addressTwo !== '' && ! str_contains($footAddress, $addressTwo)) $footAddress = trim($footAddress."\n".$addressTwo);
+  $footSocials = collect([
+      ['Facebook', 'fa-facebook-f', $site->facebook_link],
+      ['Twitter', 'fa-twitter', $site->twitter_link],
+      ['Instagram', 'fa-instagram', $site->instagram_link],
+      ['LinkedIn', 'fa-linkedin', $site->linkedin_link],
+      ['YouTube', 'fa-youtube', $site->youtube_link],
+      ['Pinterest', 'fa-pinterest', $site->pinterest_link],
+  ])->filter(fn ($item) => trim((string) $item[2]) !== '' && ! str_starts_with(trim((string) $item[2]), '#'));
+  $copyright = trim((string) $site->copyright_text);
+  if (! preg_match('/^(©|copyright)/iu', $copyright)) $copyright = '© '.date('Y').' '.($copyright ?: $site->title);
+@endphp
 <!-- ========================= MODERN FOOTER ========================= -->
 <footer class="agro-footer">
     <!-- Newsletter -->
@@ -32,110 +52,64 @@
                 <!-- About -->
                 <div class="footer-col footer-col-about">
                     <div class="footer-about">
-                        <a href="#" class="footer-logo">
-                            <img src="{{asset('public/welcome/images/agro/Agroviea Logo-07.png')}}" alt="Agroviea" />
+                        <a href="{{route('index')}}" class="footer-logo">
+                            <img src="{{asset($site->footerLogo())}}" alt="{{$site->title}}" />
                         </a>
-                        <p class="footer-about-text">
-                            Agroviea is a digital platform dedicated to empowering farmers, connecting communities and
-                            creating better opportunities across the agricultural sector.
-                        </p>
+                        @if($site->footer_about)
+                        <p class="footer-about-text">{!! nl2br(e($site->footer_about)) !!}</p>
+                        @endif
                         <!-- Social -->
+                        @if($footSocials->isNotEmpty())
                         <div class="footer-social">
-                            <a href="#" aria-label="Facebook"> <i class="fa fa-facebook-f"></i> </a>
-                            <a href="#" aria-label="Instagram"> <i class="fa fa-instagram"></i> </a>
-                            <a href="#" aria-label="LinkedIn"> <i class="fa fa-linkedin"></i> </a>
-                            <a href="#" aria-label="YouTube"> <i class="fa fa-youtube"></i> </a>
+                            @foreach($footSocials as [$socialName, $socialIcon, $socialLink])
+                            <a href="{{$socialLink}}" target="_blank" rel="noopener" aria-label="{{$socialName}}"> <i class="fa {{$socialIcon}}"></i> </a>
+                            @endforeach
                         </div>
+                        @endif
                     </div>
                 </div>
-                <!-- Quick Links -->
+                <!-- Link columns -->
+                @foreach(['Footer Quick Links', 'Footer Company', 'Footer Support'] as $location)
                 <div class="footer-col">
+                    @if($footMenu = menu($location))
                     <div class="footer-column">
-                        <h5>Quick Links</h5>
+                        <h5>{{$footMenu->name}}</h5>
                         <ul>
+                            @foreach($footMenu->subMenus->filter(fn ($item) => $item->menuName()) as $item)
                             <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Home </a>
+                                <a href="{{asset($item->menuLink())}}"> <i class="fa fa-angle-right"></i> {{$item->menuName()}} </a>
                             </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Marketplace </a>
-                            </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Community </a>
-                            </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Market Prices </a>
-                            </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Farming Tips </a>
-                            </li>
+                            @endforeach
                         </ul>
                     </div>
+                    @endif
                 </div>
-                <!-- Company -->
-                <div class="footer-col">
-                    <div class="footer-column">
-                        <h5>Company</h5>
-                        <ul>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> About Us </a>
-                            </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Our Mission </a>
-                            </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Careers </a>
-                            </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Blog </a>
-                            </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Contact Us </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Support -->
-                <div class="footer-col">
-                    <div class="footer-column">
-                        <h5>Support</h5>
-                        <ul>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Help Center </a>
-                            </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> FAQs </a>
-                            </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Terms & Conditions </a>
-                            </li>
-                            <li>
-                                <a href="#"> <i class="fa fa-angle-right"></i> Privacy Policy </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+                @endforeach
                 <!-- Contact -->
                 <div class="footer-col footer-col-contact">
                     <div class="footer-column">
                         <h5>Contact</h5>
+                        @if($footPhone !== '')
                         <div class="footer-contact-item">
                             <div class="contact-icon"><i class="fa fa-phone"></i></div>
-                            <div><span>Call Us</span> <a href="tel:+8801234567890"> +880 1234 567890 </a></div>
+                            <div><span>Call Us</span> <a href="tel:{{preg_replace('/[^0-9+]/', '', $footPhone)}}"> {{$footPhone}} </a></div>
                         </div>
+                        @endif
+                        @if($footEmail !== '')
                         <div class="footer-contact-item">
                             <div class="contact-icon"><i class="fa fa-envelope"></i></div>
-                            <div><span>Email Us</span> <a href="mailto:info@agroviea.com"> info@agroviea.com </a></div>
+                            <div><span>Email Us</span> <a href="mailto:{{$footEmail}}"> {{$footEmail}} </a></div>
                         </div>
+                        @endif
+                        @if($footAddress !== '')
                         <div class="footer-contact-item">
                             <div class="contact-icon"><i class="fa fa-map-marker"></i></div>
                             <div>
                                 <span>Location</span>
-                                <p>
-                                    House 12, Road 5,<br />
-                                    Dhanmondi, Dhaka-1205
-                                </p>
+                                <p>{!! nl2br(e($footAddress)) !!}</p>
                             </div>
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -145,10 +119,15 @@
     <div class="footer-bottom">
         <div class="container">
             <div class="footer-bottom-inner">
-                <p>© 2026 Agroviea. All rights reserved.</p>
+                <p>{{$copyright}}</p>
+                @if($footMenu = menu('Footer Bottom'))
                 <div class="footer-bottom-links">
-                    <a href="#"> Privacy Policy </a> <span></span> <a href="#"> Terms & Conditions </a>
+                    @foreach($footMenu->subMenus->filter(fn ($item) => $item->menuName()) as $item)
+                    @if(!$loop->first)<span></span>@endif
+                    <a href="{{asset($item->menuLink())}}"> {{$item->menuName()}} </a>
+                    @endforeach
                 </div>
+                @endif
             </div>
         </div>
     </div>

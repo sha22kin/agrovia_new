@@ -116,6 +116,10 @@
                                                 <select class="form-control" name="location">
                                                     <option value="">Select Location</option>
                                                     <option value="Header Menus" {{$parent->location=='Header Menus'?'selected':''}}>Header Menus</option>
+                                                    <option value="Footer Quick Links" {{$parent->location=='Footer Quick Links'?'selected':''}}>Footer Quick Links</option>
+                                                    <option value="Footer Company" {{$parent->location=='Footer Company'?'selected':''}}>Footer Company</option>
+                                                    <option value="Footer Support" {{$parent->location=='Footer Support'?'selected':''}}>Footer Support</option>
+                                                    <option value="Footer Bottom" {{$parent->location=='Footer Bottom'?'selected':''}}>Footer Bottom</option>
                                                     <option value="Footer Two" {{$parent->location=='Footer Two'?'selected':''}}>Footer Two</option>
                                                     <option value="Footer Three" {{$parent->location=='Footer Three'?'selected':''}}>Footer Three</option>
                                                     <option value="Footer Four" {{$parent->location=='Footer Four'?'selected':''}}>Footer Four</option>

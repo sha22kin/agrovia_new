@@ -111,6 +111,12 @@ class General extends Model
         }
     }
 
+    // Logo for the dark footer; the built-in white logo is used until the admin uploads one.
+    public function footerLogo()
+    {
+        return $this->footer_logo ?: 'public/welcome/images/agro/Agroviea Logo-07.png';
+    }
+
     public function favicon()
     {
         if($this->favicon)

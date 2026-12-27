@@ -2901,6 +2901,9 @@ public function userRoles(Request $r){
             'meta_title' => 'nullable|max:200',
             'meta_description' => 'nullable|max:200',
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'footer_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'footer_about' => 'nullable|max:500',
+            'footer_text' => 'nullable|max:300',
             'favicon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'banner' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
@@ -2922,6 +2925,21 @@ public function userRoles(Request $r){
         $general->custom_css=$r->custom_css;
         $general->custom_js=$r->custom_js;
         $general->copyright_text=$r->footer_text;
+        $general->footer_about=$r->footer_about;
+
+        // Footer logo: a new upload or the "Remove" box takes the old file away.
+        if($r->hasFile('footer_logo') || $r->remove_footer_logo){
+          if($general->footer_logo && File::exists($general->footer_logo)){
+                File::delete($general->footer_logo);
+          }
+          $general->footer_logo =null;
+          if($r->hasFile('footer_logo')){
+            $folder =Carbon::now()->format('M_Y');
+            $img =time().'.'.uniqid().'.'.$r->footer_logo->getClientOriginalExtension();
+            $r->footer_logo->move(public_path('medies/'.$folder), $img);
+            $general->footer_logo ='public/medies/'.$folder.'/'.$img;
+          }
+        }
         
 
         ///////Image UploadStart////////////

@@ -16,12 +16,6 @@
           <a href="{{route('register')}}" class="cta-primary">Get Started</a>
           <a href="{{route('pageView','marketplace')}}" class="cta-secondary">Explore Marketplace <span class="cta-arrow">→</span></a>
         </div>
-        <div class="hero-community">
-          <div class="avatars">
-            <span>👨‍🌾</span><span>👩‍🌾</span><span>🧑‍🌾</span><span>👨‍🌾</span>
-          </div>
-          <p>Join 50,000+ farmers<br>and buyers today</p>
-        </div>
       </div>
 
       <div class="hero-visual">
@@ -37,7 +31,7 @@
                 @if($firstPrice['change'] !== null){{$firstPrice['change'] < 0 ? '↓' : '↑'}} {{abs($firstPrice['change'])}}%@endif
               </div>
               @else
-              <div class="stat-title" data-field="name">Prices coming soon</div>
+              <div class="stat-title" data-field="name">Coming soon</div>
               <div class="stat-sub">Updated daily</div>
               @endif
             </div>

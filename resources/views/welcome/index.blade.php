@@ -107,12 +107,6 @@
       <p class="text-secondary" style="padding:20px 0;">No featured ads yet. Once sellers post live ads, they'll show up here.</p>
       @endforelse
     </div>
-
-    @if($latestServices->isNotEmpty())
-    <div class="see-more-wrap">
-      <a class="btn-see-more" href="{{route('pageView','marketplace')}}">See more products →</a>
-    </div>
-    @endif
   </div>
 </section>
 

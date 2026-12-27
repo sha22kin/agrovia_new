@@ -142,17 +142,58 @@
                                             @endif
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header" style="border-bottom: 1px solid #e3ebf3;">
+                            <h4 class="card-title">Footer</h4>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <p class="text-muted">
+                                    Phone, email and address come from General Info above. Social icons:
+                                    <a href="{{route('admin.setting','social')}}">Social Setting</a>. Footer links:
+                                    <a href="{{route('admin.menus')}}">Menus</a> (Footer Quick Links, Footer Company, Footer Support, Footer Bottom).
+                                </p>
+                                <div class="row">
+                                    <div class="col-xl-6 col-lg-6 col-md-12">
+                                        <div class="form-group">
+                                            <label for="footer_logo">Footer Logo <small>(light colour, for the dark background)</small></label>
+                                            <input type="file" name="footer_logo" id="footer_logo" class="form-control {{$errors->has('footer_logo')?'error':''}}" />
+                                            @if ($errors->has('footer_logo'))
+                                            <p style="color: red; margin: 0; font-size: 10px;">{{ $errors->first('footer_logo') }}</p>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6 col-lg-6 col-md-12">
+                                        <div class="form-group">
+                                            <img src="{{asset($general->footerLogo())}}" style="max-width: 150px; background: #092c20; padding: 8px;" />
+                                            @if($general->footer_logo)
+                                            <label class="ml-1"><input type="checkbox" name="remove_footer_logo" value="1" /> Remove</label>
+                                            @endif
+                                        </div>
+                                    </div>
                                     <div class="col-xl-12 col-lg-12 col-md-12">
                                         <div class="form-group">
-                                            <label for="footer_text">Footer Text</label>
-                                            <input type="text" name="footer_text" value="{{ $general->copyright_text }}" placeholder="Website Footer Text" class="form-control {{$errors->has('footer_text')?'error':''}}" />
+                                            <label for="footer_about">Footer About Text <small>(Max: 500 L)</small></label>
+                                            <textarea name="footer_about" id="footer_about" rows="3" placeholder="Short text under the footer logo" class="form-control {{$errors->has('footer_about')?'error':''}}">{{ $general->footer_about }}</textarea>
+                                            @if ($errors->has('footer_about'))
+                                            <p style="color: red; margin: 0; font-size: 10px;">{{ $errors->first('footer_about') }}</p>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-12 col-lg-12 col-md-12">
+                                        <div class="form-group">
+                                            <label for="footer_text">Copyright Text <small>(© and the year are added automatically)</small></label>
+                                            <input type="text" name="footer_text" id="footer_text" value="{{ $general->copyright_text }}" placeholder="Agroviea. All rights reserved." class="form-control {{$errors->has('footer_text')?'error':''}}" />
                                             @if ($errors->has('footer_text'))
                                             <p style="color: red; margin: 0; font-size: 10px;">{{ $errors->first('footer_text') }}</p>
                                             @endif
                                         </div>
                                     </div>
-
-                                    
                                 </div>
                             </div>
                         </div>
