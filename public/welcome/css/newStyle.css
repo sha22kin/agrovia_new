@@ -998,8 +998,8 @@
     height: 65px;
     min-width: 65px;
     border-radius: 50%;
-    background: #d9f36a;
-    color: #092c20;
+    background: #139547; /* logo green */
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1057,8 +1057,8 @@
     border: 0;
     border-radius: 8px;
     padding: 0 22px;
-    background: #d9f36a;
-    color: #092c20;
+    background: #139547; /* logo green */
+    color: #fff;
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
@@ -1070,6 +1070,7 @@
 }
 .newsletter-form button:hover {
     background: #fff;
+    color: #139547;
 } /* ======================================== MAIN FOOTER ======================================== */
 .main-footer {
     padding: 70px 0 50px;
