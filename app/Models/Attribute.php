@@ -110,6 +110,11 @@ class Attribute extends Model
         return $this->hasMany(Attribute::class,'parent_id')->where('status','<>','temp');
     }
 
+    // Sub-categories shown to visitors, in the order they were added ("Others" comes last).
+    public function activeSubCtgs(){
+        return $this->hasMany(Attribute::class,'parent_id')->where('type',0)->where('status','active')->orderBy('id');
+    }
+
     public function parent(){
         return $this->belongsTo(Attribute::class,'parent_id')->where('status','<>','temp');
     }

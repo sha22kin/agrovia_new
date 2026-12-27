@@ -22,6 +22,18 @@
     </div>
 </div>
 
+@php $mainCtg = $category->parent ?: $category; @endphp
+@if($mainCtg->activeSubCtgs->isNotEmpty())
+<div class="container">
+    <div class="cat-subs cat-subs-page">
+        <a href="{{route('serviceCategory',$mainCtg->slug?:'no-title')}}" class="{{$mainCtg->id==$category->id?'active':''}}">All {{$mainCtg->name}}</a>
+        @foreach($mainCtg->activeSubCtgs as $sub)
+        <a href="{{route('serviceCategory',$sub->slug?:'no-title')}}" class="{{$sub->id==$category->id?'active':''}}">{{$sub->name}}@if($sub->name_bn) ({{$sub->name_bn}})@endif</a>
+        @endforeach
+    </div>
+</div>
+@endif
+
 <div class="serviceCompany">
     <div class="container">
         <div class="row">

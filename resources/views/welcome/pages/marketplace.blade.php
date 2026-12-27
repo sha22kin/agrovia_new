@@ -13,7 +13,7 @@
 @php
   // Builds a marketplace link that keeps the current filters, with $changes applied (null removes one).
   $mpUrl = function (array $changes = []) {
-      $params = array_merge(request()->only(['search', 'category', 'division', 'district', 'verified', 'sort']), $changes);
+      $params = array_merge(request()->only(['search', 'category', 'sub', 'division', 'district', 'verified', 'sort']), $changes);
       $params = array_filter($params, fn ($v) => $v !== null && $v !== '');
       return url()->current() . ($params ? '?' . http_build_query($params) : '');
   };
@@ -23,7 +23,8 @@
   // Applied filters, shown as removable chips above the results.
   $activeFilters = [];
   if ($keyword !== '') $activeFilters[] = ['label' => '"'.$keyword.'"', 'url' => $mpUrl(['search' => null])];
-  if ($category) $activeFilters[] = ['label' => $category->name, 'url' => $mpUrl(['category' => null])];
+  if ($category) $activeFilters[] = ['label' => $category->name, 'url' => $mpUrl(['category' => null, 'sub' => null])];
+  if ($subCategory) $activeFilters[] = ['label' => $subCategory->name, 'url' => $mpUrl(['sub' => null])];
   if ($district) $activeFilters[] = ['label' => $district->name, 'url' => $mpUrl(['district' => null, 'division' => $division->id])];
   elseif ($division) $activeFilters[] = ['label' => $division->name.' Division', 'url' => $mpUrl(['division' => null])];
   if ($verified) $activeFilters[] = ['label' => 'Verified sellers', 'url' => $mpUrl(['verified' => null])];
@@ -52,7 +53,7 @@
         @endforeach
       </select>
     </label>
-    @foreach(['category' => $category?->id, 'verified' => $verified ? 1 : null, 'sort' => $sort != 'newest' ? $sort : null] as $name => $value)
+    @foreach(['category' => $category?->id, 'sub' => $subCategory?->id, 'verified' => $verified ? 1 : null, 'sort' => $sort != 'newest' ? $sort : null] as $name => $value)
       @if($value)<input type="hidden" name="{{ $name }}" value="{{ $value }}">@endif
     @endforeach
     <button type="submit" class="btn-agv-solid">Search</button>
@@ -74,15 +75,25 @@
           <h6>Category</h6>
           <ul class="mp-list">
             <li>
-              <a href="{{ $mpUrl(['category' => null]) }}" class="{{ $category ? '' : 'active' }}">
+              <a href="{{ $mpUrl(['category' => null, 'sub' => null]) }}" class="{{ $category ? '' : 'active' }}">
                 <span>All categories</span><em>{{ $totalAds }}</em>
               </a>
             </li>
             @foreach($categories as $ctg)
-            <li>
-              <a href="{{ $mpUrl(['category' => $ctg->id]) }}" class="{{ $category?->id == $ctg->id ? 'active' : '' }}">
+            <li class="mp-cat">
+              <a href="{{ $mpUrl(['category' => $ctg->id, 'sub' => null]) }}" class="{{ $category?->id == $ctg->id ? 'active' : '' }}">
                 <span>{{ $ctg->name }}</span><em>{{ $adCounts[$ctg->id] ?? 0 }}</em>
               </a>
+              @if($ctg->activeSubCtgs->isNotEmpty())
+              {{-- Always open under the chosen category; the others open on hover (script below). --}}
+              <div class="mp-fly {{ $category?->id == $ctg->id ? 'current' : '' }}">
+                <ul class="mp-sublist">
+                  @foreach($ctg->activeSubCtgs as $sub)
+                  <li><a href="{{ $mpUrl(['category' => $ctg->id, 'sub' => $sub->id]) }}" class="{{ $subCategory?->id == $sub->id ? 'active' : '' }}">{{ $sub->name }}@if($sub->name_bn) ({{ $sub->name_bn }})@endif</a></li>
+                  @endforeach
+                </ul>
+              </div>
+              @endif
             </li>
             @endforeach
           </ul>
@@ -179,6 +190,25 @@
 </div>
 
 @endsection @push('js')
+<script>
+  // Hovering a category opens its sub-categories under it. Opened ones stay open until the mouse leaves
+  // the list: closing one earlier would move the categories below it away from under the mouse.
+  (function () {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    var cats = document.querySelectorAll('.mp-cat'), timer;
+    if (!cats.length) return;
+    cats.forEach(function (cat) {
+      cat.addEventListener('mouseenter', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { cat.classList.add('open'); }, 120);
+      });
+    });
+    cats[0].parentNode.addEventListener('mouseleave', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { cats.forEach(function (cat) { cat.classList.remove('open'); }); }, 250);
+    });
+  })();
+</script>
 <script>
   // Sort and "Verified sellers only" reload the page with the new filter.
   document.getElementById('agvSort')?.addEventListener('change', function () { window.location = this.value; });

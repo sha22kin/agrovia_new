@@ -511,7 +511,7 @@ class WelcomeController extends Controller
       }
 
       $categories =Attribute::where('type',0)->where('status','active')->whereNull('parent_id')
-        ->orderBy('name')->get(['id','name','slug']);
+        ->with('activeSubCtgs')->orderBy('name')->get(['id','name','slug']);
       $adCounts =Post::live()->whereNotNull('category_id')->selectRaw('category_id, count(*) as total')
         ->groupBy('category_id')->pluck('total','category_id');
       $totalAds =$adCounts->sum();
@@ -523,6 +523,8 @@ class WelcomeController extends Controller
         ->orderBy('name')->get(['id','name']);
 
       $category =$categories->firstWhere('id',(int) $r->category);
+      // A sub-category only counts together with the category it belongs to.
+      $subCategory =$category ? $category->activeSubCtgs->firstWhere('id',(int) $r->sub) : null;
       // A district implies its division, so the sidebar shows where the visitor is.
       $district =$r->district ? Country::where('type',3)->find((int) $r->district,['id','name','bn_name','parent_id']) : null;
       $division =$divisions->firstWhere('id',$district ? $district->parent_id : (int) $r->division);
@@ -537,6 +539,8 @@ class WelcomeController extends Controller
         ->withAvg(['postComments as avg_rating'],'rating')
         ->when($keyword!=='',fn ($q) => $q->keyword($keyword))
         ->when($category,fn ($q) => $q->where('category_id',$category->id))
+        ->when($subCategory,fn ($q) => $q->where(fn ($q2) => $q2->where('sub_category_id',$subCategory->id)
+          ->orWhereHas('serviceCtgs',fn ($link) => $link->where('reff_id',$subCategory->id))))
         ->when($district,fn ($q) => $q->where('district_id',$district->id),
           fn ($q) => $q->when($division,fn ($q2) => $q2->whereIn('district_id',Country::where('type',3)->where('parent_id',$division->id)->select('id'))))
         ->when($verified,fn ($q) => $q->whereIn('addedby_id',BusinessDocument::where('type',BusinessDocument::TRADE_LICENSE)->where('status','verified')->select('user_id')))
@@ -549,7 +553,7 @@ class WelcomeController extends Controller
         ->whereIn('user_id',$ads->pluck('addedby_id')->filter()->unique())->pluck('user_id')->flip();
 
       return view(welcomeTheme().'pages.marketplace',compact('page','categories','adCounts','totalAds','divisions',
-        'category','division','district','districts','keyword','verified','sorts','sort','ads','verifiedSellers'));
+        'category','subCategory','division','district','districts','keyword','verified','sorts','sort','ads','verifiedSellers'));
     }
 
     public function search(Request $r){

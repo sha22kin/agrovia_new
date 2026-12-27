@@ -877,6 +877,11 @@ textarea.agv-form-control { resize: vertical; }
   overflow-y: auto;
 }
 .mp-sublist a { padding: 5px 10px; font-size: 13.5px; color: #4b5b50; }
+/* Sub-categories open under their category: the chosen one always, the others on hover */
+.mp-fly { display: none; }
+.mp-fly.current, .mp-cat.open > .mp-fly, .mp-cat:focus-within > .mp-fly { display: block; }
+.mp-cat.open > a:not(.active) { background: var(--green-50); color: var(--green-800); }
+.mp-fly .mp-sublist { max-height: none; overflow: visible; }
 
 /* Toggle switch */
 .mp-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; margin: 0; font-size: 14px; color: #34433a; }
