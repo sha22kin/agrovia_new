@@ -217,19 +217,19 @@
     background:#f7faf5;
     padding:56px 0 40px;
   }
-  /* full-bleed field photo on the right, fading into the page on the left and bottom */
-  .hero-bg{
-    position:absolute;top:0;right:0;bottom:0;width:68%;overflow:hidden;
-  }
-  /* farmer + app photo: pinned right so the farmer sits mid-hero and the photo's phone on the right */
-  .hero-bg img{
-    width:100%;height:100%;object-fit:cover;object-position:right center;display:block;
+  /* village on the left, farmer + app photo on the right; both stand on the bottom edge and fade into the page */
+  .hero-bg{position:absolute;inset:0;overflow:hidden;}
+  .hero-bg img{position:absolute;bottom:0;display:block;max-width:none;height:auto;}
+  .hero-village{left:0;width:clamp(260px,23vw,480px);opacity:.85;}
+  .hero-farmer{
+    right:0;width:clamp(1240px,90vw,1590px);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.75) 14%,#000 32%),linear-gradient(180deg,transparent 0,#000 22%);
+    mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.75) 14%,#000 32%),linear-gradient(180deg,transparent 0,#000 22%);
+    -webkit-mask-composite:source-in;mask-composite:intersect;
   }
   .hero-bg::after{
     content:'';position:absolute;inset:0;pointer-events:none;
-    background:
-      linear-gradient(90deg,#f7faf5 0%,rgba(247,250,245,.85) 10%,rgba(247,250,245,0) 32%),
-      linear-gradient(180deg,rgba(247,250,245,0) 72%,rgba(247,250,245,.9) 100%);
+    background:linear-gradient(180deg,rgba(247,250,245,0) 78%,rgba(247,250,245,.9) 100%);
   }
   .hero .container{position:relative;z-index:1;}
   .hero-row{gap:32px;align-items:flex-start;}
@@ -459,6 +459,8 @@
   /* Bootstrap pads every .row child, which left white strips beside the photo */
   .featured .product-card{padding:0;}
   .featured .product-body{padding:14px 16px 16px;}
+  /* seller line and button sit at the bottom, so the buttons of a row line up whatever the title length */
+  .featured .product-seller{margin-top:auto;padding-top:12px;}
 
   .product-card{
     flex:0 0 calc(25% - 18px);
@@ -906,7 +908,8 @@
     .hero-row{gap:28px;}
     .hero-copy, .hero-visual{flex:0 0 100%; max-width:100%;}
     .hero-bg{width:100%;opacity:.18;-webkit-mask-image:none;mask-image:none;}
-    .hero-bg img{object-position:62% center;}
+    .hero-village{display:none;}
+    .hero-farmer{width:100%;height:100%;object-fit:cover;object-position:62% center;-webkit-mask-image:none;mask-image:none;}
     h1, .hero h1{font-size:36px;}
     .hero-visual{min-height:0;}
     .hero-cards{max-width:none;overflow-x:auto;padding-bottom:6px;}

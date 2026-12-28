@@ -5,7 +5,8 @@
 @endphp
 <section class="hero">
   <div class="hero-bg" aria-hidden="true">
-    <img src="{{asset('public/welcome/images/hero-farmer-app.webp')}}" alt="">
+    <img class="hero-village" src="{{assetV('public/welcome/images/hero-village.webp')}}" alt="">
+    <img class="hero-farmer" src="{{assetV('public/welcome/images/hero-farmer-wide.webp')}}" alt="">
   </div>
   <div class="container">
     <div class="row hero-row">
