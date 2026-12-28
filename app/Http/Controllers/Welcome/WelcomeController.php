@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Welcome;
 
 use Auth;
+use DB;
 use Hash;
 use Str;
 use Artisan;
@@ -11,6 +12,7 @@ use Carbon\Carbon;
 use App\Models\Country;
 use App\Models\Post;
 use App\Models\Media;
+use App\Models\PostAttribute;
 use App\Models\PostExtra;
 use App\Models\User;
 use App\Models\Attribute;
@@ -516,6 +518,16 @@ class WelcomeController extends Controller
         ->groupBy('category_id')->pluck('total','category_id');
       $totalAds =$adCounts->sum();
 
+      // Ads per sub-category, keyed "category-sub". An ad is linked by its own column or by its category
+      // links; the union counts it once, the same way the ?sub= filter below finds it.
+      $subLinks =PostAttribute::where('post_attributes.type',0)
+        ->joinSub(Post::live()->whereNotNull('category_id')->select('id','category_id'),'ad','ad.id','=','post_attributes.src_id')
+        ->select('ad.id','ad.category_id','post_attributes.reff_id as sub_id');
+      $subPairs =Post::live()->whereNotNull('category_id')->whereNotNull('sub_category_id')
+        ->select('id','category_id','sub_category_id as sub_id')->toBase()->union($subLinks->toBase());
+      $subCounts =DB::query()->fromSub($subPairs,'pairs')->selectRaw('category_id, sub_id, count(*) as total')
+        ->groupBy('category_id','sub_id')->get()->mapWithKeys(fn ($row) => [$row->category_id.'-'.$row->sub_id => $row->total]);
+
       // Only divisions that have districts (the geo table also keeps other countries' divisions).
       $divisions =Country::where('type',2)
         ->whereIn('id',Country::where('type',3)->select('parent_id'))
@@ -552,7 +564,7 @@ class WelcomeController extends Controller
       $verifiedSellers =BusinessDocument::where('type',BusinessDocument::TRADE_LICENSE)->where('status','verified')
         ->whereIn('user_id',$ads->pluck('addedby_id')->filter()->unique())->pluck('user_id')->flip();
 
-      return view(welcomeTheme().'pages.marketplace',compact('page','categories','adCounts','totalAds','divisions',
+      return view(welcomeTheme().'pages.marketplace',compact('page','categories','adCounts','subCounts','totalAds','divisions',
         'category','subCategory','division','district','districts','keyword','verified','sorts','sort','ads','verifiedSellers'));
     }
 

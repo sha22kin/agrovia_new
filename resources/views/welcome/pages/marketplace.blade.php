@@ -71,25 +71,30 @@
       </button>
       <aside class="agv-filters mp-filters" id="agvFilters">
 
-        <div class="mp-filter-group">
+        <div class="mp-filter-group mp-cats">
           <h6>Category</h6>
           <ul class="mp-list">
             <li>
               <a href="{{ $mpUrl(['category' => null, 'sub' => null]) }}" class="{{ $category ? '' : 'active' }}">
-                <span>All categories</span><em>{{ $totalAds }}</em>
+                <span>All categories<em>{{ number_format($totalAds) }} {{ Str::plural('ad', $totalAds) }}</em></span>
               </a>
             </li>
             @foreach($categories as $ctg)
-            <li class="mp-cat">
-              <a href="{{ $mpUrl(['category' => $ctg->id, 'sub' => null]) }}" class="{{ $category?->id == $ctg->id ? 'active' : '' }}">
-                <span>{{ $ctg->name }}</span><em>{{ $adCounts[$ctg->id] ?? 0 }}</em>
+            @php $ctgTotal = $adCounts[$ctg->id] ?? 0; $hasSubs = $ctg->activeSubCtgs->isNotEmpty(); @endphp
+            <li class="mp-cat {{ $category?->id == $ctg->id ? 'current' : '' }}">
+              <a href="{{ $mpUrl(['category' => $ctg->id, 'sub' => null]) }}" class="{{ $category?->id == $ctg->id ? 'active' : '' }}" @if($hasSubs) aria-haspopup="true" aria-expanded="false" @endif>
+                <span>{{ $ctg->name }}<em>{{ number_format($ctgTotal) }} {{ Str::plural('ad', $ctgTotal) }}</em></span>
+                @if($hasSubs)<i class="fa fa-angle-right"></i>@endif
               </a>
-              @if($ctg->activeSubCtgs->isNotEmpty())
-              {{-- Always open under the chosen category; the others open on hover (script below). --}}
-              <div class="mp-fly {{ $category?->id == $ctg->id ? 'current' : '' }}">
+              @if($hasSubs)
+              {{-- Desktop: a panel beside the list. Phones and tablets: opens under the category. --}}
+              <div class="mp-fly">
+                <div class="mp-fly-title">{{ $ctg->name }}</div>
                 <ul class="mp-sublist">
+                  <li><a href="{{ $mpUrl(['category' => $ctg->id, 'sub' => null]) }}" class="{{ $category?->id == $ctg->id && !$subCategory ? 'active' : '' }}"><span>All {{ $ctg->name }}<em>{{ number_format($ctgTotal) }} {{ Str::plural('ad', $ctgTotal) }}</em></span></a></li>
                   @foreach($ctg->activeSubCtgs as $sub)
-                  <li><a href="{{ $mpUrl(['category' => $ctg->id, 'sub' => $sub->id]) }}" class="{{ $subCategory?->id == $sub->id ? 'active' : '' }}">{{ $sub->name }}@if($sub->name_bn) ({{ $sub->name_bn }})@endif</a></li>
+                  @php $subTotal = $subCounts[$ctg->id.'-'.$sub->id] ?? 0; @endphp
+                  <li><a href="{{ $mpUrl(['category' => $ctg->id, 'sub' => $sub->id]) }}" class="{{ $subCategory?->id == $sub->id ? 'active' : '' }}"><span>{{ $sub->name }}@if($sub->name_bn) ({{ $sub->name_bn }})@endif<em>{{ number_format($subTotal) }} {{ Str::plural('ad', $subTotal) }}</em></span></a></li>
                   @endforeach
                 </ul>
               </div>
@@ -191,22 +196,47 @@
 
 @endsection @push('js')
 <script>
-  // Hovering a category opens its sub-categories under it. Opened ones stay open until the mouse leaves
-  // the list: closing one earlier would move the categories below it away from under the mouse.
+  // Category menu. With a mouse, hovering a category shows its sub-categories in the panel beside the list and
+  // a click opens the category. On touch or small screens a tap opens the sub-categories instead of the page.
   (function () {
-    if (!window.matchMedia('(hover: hover)').matches) return;
-    var cats = document.querySelectorAll('.mp-cat'), timer;
-    if (!cats.length) return;
+    var box = document.querySelector('.mp-cats');
+    var cats = box.querySelectorAll('.mp-cat'), timer;
+    var hoverMenu = window.matchMedia('(hover: hover) and (min-width: 992px)');
+    var wide = window.matchMedia('(min-width: 992px)');
+
+    function show(cat) {
+      cats.forEach(function (c) {
+        c.classList.toggle('open', c === cat);
+        var link = c.querySelector('a[aria-haspopup]');
+        if (link) link.setAttribute('aria-expanded', c === cat);
+      });
+    }
+
     cats.forEach(function (cat) {
+      var link = cat.querySelector('a[aria-haspopup]');
       cat.addEventListener('mouseenter', function () {
+        if (!hoverMenu.matches) return;
         clearTimeout(timer);
-        timer = setTimeout(function () { cat.classList.add('open'); }, 120);
+        // A short wait, so crossing other categories on the way to the panel does not switch it.
+        timer = setTimeout(function () { show(cat); }, box.querySelector('.mp-cat.open') ? 180 : 80);
+      });
+      if (link) link.addEventListener('click', function (e) {
+        if (hoverMenu.matches) return;
+        e.preventDefault();
+        show(cat.classList.contains('open') ? null : cat);
       });
     });
-    cats[0].parentNode.addEventListener('mouseleave', function () {
+    box.addEventListener('mouseleave', function () {
+      if (!hoverMenu.matches) return;
       clearTimeout(timer);
-      timer = setTimeout(function () { cats.forEach(function (cat) { cat.classList.remove('open'); }); }, 250);
+      timer = setTimeout(function () { show(null); }, 250);
     });
+    box.addEventListener('mouseenter', function () { clearTimeout(timer); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(null); });
+    document.addEventListener('click', function (e) { if (wide.matches && !box.contains(e.target)) show(null); });
+
+    // Small screens: the chosen category starts open.
+    if (!wide.matches) show(box.querySelector('.mp-cat.current'));
   })();
 </script>
 <script>
