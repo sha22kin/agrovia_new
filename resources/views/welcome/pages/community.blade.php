@@ -55,7 +55,7 @@
       <div class="agv-post">
         <div class="agv-post-head">
           <div class="agv-post-user">
-            <div class="agv-avatar">A</div>
+            <div class="agv-avatar notranslate" translate="no">A</div>
             <span>
               <span class="name">Abdul Karim</span>
               <span class="role">Farmer, Bogura</span>
@@ -75,7 +75,7 @@
       <div class="agv-post">
         <div class="agv-post-head">
           <div class="agv-post-user">
-            <div class="agv-avatar">M</div>
+            <div class="agv-avatar notranslate" translate="no">M</div>
             <span>
               <span class="name">Metro Super Shop</span>
               <span class="role">Buyer, Dhaka</span>
@@ -96,7 +96,7 @@
       <div class="agv-post">
         <div class="agv-post-head">
           <div class="agv-post-user">
-            <div class="agv-avatar">D</div>
+            <div class="agv-avatar notranslate" translate="no">D</div>
             <span>
               <span class="name">Dr. Farhana Akter</span>
               <span class="role">Livestock Expert</span>

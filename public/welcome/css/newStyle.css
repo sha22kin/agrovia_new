@@ -341,7 +341,9 @@
   .search-cat{
     align-self:stretch;border:none;border-left:1px solid var(--border);background:transparent;
     padding:0 12px;width:160px;font-size:14px;color:#2b3a30;outline:none;cursor:pointer;
+    text-overflow:ellipsis;
   }
+  @media (min-width:1200px){ .search-cat{width:240px;} }
   .search-loc{
     align-self:stretch;display:flex;align-items:center;gap:6px;margin:0;
     border-left:1px solid var(--border);padding-left:12px;color:#1b6b34;cursor:pointer;

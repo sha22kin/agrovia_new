@@ -7,11 +7,13 @@
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset(general()->favicon()) }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link href="{{asset('public/libs/font-awesome-6.5.2/css/all.min.css')}}" rel="stylesheet">
     <link rel="stylesheet" href="{{ assetV('public/representative/css/rep.css') }}">
+    @include('partials.translate')
 </head>
 <body class="rp">
+@include('partials.langButton', ['class' => 'lang-corner'])
 @php $err = fn ($field) => $errors->has($field) ? 'is-invalid' : ''; @endphp
 <div class="rp-login">
     <div class="rp-login-card rp-register-card">

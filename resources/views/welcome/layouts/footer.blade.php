@@ -92,13 +92,13 @@
                         @if($footPhone !== '')
                         <div class="footer-contact-item">
                             <div class="contact-icon"><i class="fa fa-phone"></i></div>
-                            <div><span>Call Us</span> <a href="tel:{{preg_replace('/[^0-9+]/', '', $footPhone)}}"> {{$footPhone}} </a></div>
+                            <div><span>Call Us</span> <a class="notranslate" translate="no" href="tel:{{preg_replace('/[^0-9+]/', '', $footPhone)}}"> {{$footPhone}} </a></div>
                         </div>
                         @endif
                         @if($footEmail !== '')
                         <div class="footer-contact-item">
                             <div class="contact-icon"><i class="fa fa-envelope"></i></div>
-                            <div><span>Email Us</span> <a href="mailto:{{$footEmail}}"> {{$footEmail}} </a></div>
+                            <div><span>Email Us</span> <a class="notranslate" translate="no" href="mailto:{{$footEmail}}"> {{$footEmail}} </a></div>
                         </div>
                         @endif
                         @if($footAddress !== '')

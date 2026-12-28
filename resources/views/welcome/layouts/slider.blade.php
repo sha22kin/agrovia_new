@@ -11,7 +11,11 @@
   <div class="container">
     <div class="row hero-row">
       <div class="hero-copy">
-        <h1>Empowering<br><span class="accent">Farmers.</span><br>Connecting<br><span class="accent">Markets.</span></h1>
+        {{-- Has its own Bangla text: the machine translation split the lines and left a lone full stop. --}}
+        <h1 class="notranslate" translate="no">
+          <span class="t-en">Empowering<br><span class="accent">Farmers.</span><br>Connecting<br><span class="accent">Markets.</span></span>
+          <span class="t-bn" lang="bn">কৃষকের<br><span class="accent">ক্ষমতায়ন।</span><br>বাজারের<br><span class="accent">সংযোগ।</span></span>
+        </h1>
         <p class="hero-desc">Buy, sell and grow together with Bangladesh's smart agriculture platform.</p>
         <div class="hero-ctas">
           <a href="{{route('register')}}" class="cta-primary">Get Started</a>
@@ -76,7 +80,12 @@
             <select class="search-cat" name="category" aria-label="Category">
               <option value="">All Categories</option>
               @foreach(($category ?? collect())->whereNull('parent_id')->sortBy('name') as $ctg)
-              <option value="{{$ctg->id}}">{{$ctg->name}}</option>
+              <optgroup label="{{$ctg->name}}">
+                <option value="{{$ctg->id}}">All {{$ctg->name}}</option>
+                @foreach($category->where('parent_id',$ctg->id)->sortBy('id') as $sub)
+                <option value="{{$ctg->id}}-{{$sub->id}}">{{$sub->name}}@if($sub->name_bn) ({{$sub->name_bn}})@endif</option>
+                @endforeach
+              </optgroup>
               @endforeach
             </select>
             <label class="search-loc" aria-label="Location">

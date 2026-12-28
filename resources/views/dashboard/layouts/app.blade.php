@@ -14,10 +14,11 @@
   <link rel="shortcut icon" type="image/x-icon" href="{{asset(general()->favicon())}}">
   <link href="{{asset('public/libs/bootstrap-5.3.3/css/bootstrap.min.css')}}" rel="stylesheet">
   <link href="{{asset('public/libs/font-awesome-6.5.2/css/all.min.css')}}" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="{{asset('public/dashboard/css/dashboard.css')}}">
   @stack('theme-css')
   @stack('css')
+    @include('partials.translate')
 </head>
 <body class="av-dashboard">
 
@@ -49,6 +50,7 @@
 
       <div class="col-6 col-lg-4 order-2 order-lg-3">
         <div class="d-flex align-items-center justify-content-end gap-2">
+          @include('partials.langButton')
           <span class="av-icon-btn disabled d-none d-sm-flex" title="Messages: coming soon"><i class="fa-regular fa-comment-dots"></i></span>
           <span class="av-icon-btn disabled" title="Notifications: coming soon"><i class="fa-regular fa-bell"></i></span>
           <div class="dropdown">

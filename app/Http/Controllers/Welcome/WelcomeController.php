@@ -502,13 +502,20 @@ class WelcomeController extends Controller
     // division, verified seller filters and sorting. All filters are optional query values.
     private function marketplacePage($page,Request $r){
 
-      // The home page search sends one "location" value: "division-ID" or "district-ID".
-      if($r->filled('location')){
+      // The home page search sends one "location" value ("division-ID" or "district-ID") and, for a
+      // sub-category, one "category" value ("categoryID-subID"). Both become the normal filters.
+      $pickedSub =is_string($r->category) && preg_match('/^(\d+)-(\d+)$/',$r->category,$ids);
+      if($r->filled('location') || $pickedSub){
+        $params =$r->except($r->filled('location') ? ['location','division','district'] : []);
         [$level,$id] =array_pad(explode('-',(string) $r->location,2),2,null);
-        $params =array_filter($r->except('location','division','district'),fn ($v) => $v !== null && $v !== '');
         if(in_array($level,['division','district']) && is_numeric($id)){
           $params[$level] =(int) $id;
         }
+        if($pickedSub){
+          $params['category'] =(int) $ids[1];
+          $params['sub'] =(int) $ids[2];
+        }
+        $params =array_filter($params,fn ($v) => $v !== null && $v !== '');
         return redirect(url()->current().($params ? '?'.http_build_query($params) : ''));
       }
 

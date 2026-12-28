@@ -361,3 +361,10 @@ a:hover{color:var(--rp-green-700);}
   .rp-tab{display:block !important;margin-bottom:16px;}
   .rp-card{box-shadow:none;}
 }
+
+/* Safari on Mac draws its own grey box and arrow on a select: use ours in every browser */
+select.rp-input, .rp-filters select {
+  -webkit-appearance: none; appearance: none; padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%232b3a30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+}

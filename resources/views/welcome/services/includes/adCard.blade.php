@@ -53,7 +53,7 @@
       </span>
     </div>
     <div class="agv-ad-seller">
-      <span class="agv-ad-avatar">{{ Str::upper(Str::substr($ad->user?->name ?: 'S', 0, 1)) }}</span>
+      <span class="agv-ad-avatar notranslate" translate="no">{{ Str::upper(Str::substr($ad->user?->name ?: 'S', 0, 1)) }}</span>
       <span class="agv-ad-seller-name">{{ $ad->user?->name ?: 'Seller' }}</span>
       @if($verified)
       <span class="agv-ad-verified" title="Verified seller">

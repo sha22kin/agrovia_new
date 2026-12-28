@@ -7,7 +7,7 @@
 
 <link href="{{asset('public/libs/bootstrap-5.3.3/css/bootstrap.min.css')}}" rel="stylesheet">
 <link href="{{asset('public/libs/font-awesome-6.5.2/css/all.min.css')}}" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <style>
 :root{
@@ -312,6 +312,7 @@ a{text-decoration:none;}
   .av-stat{padding:.5rem .5rem;}
 }
 </style>
+    @include('partials.translate')
 </head>
 <body>
 

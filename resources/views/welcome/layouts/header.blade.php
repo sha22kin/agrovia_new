@@ -27,14 +27,14 @@
                 <div class="top-contact">
 
                     @if($phone !== '')
-                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">
+                    <a class="notranslate" translate="no" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">
                         <i class="fa fa-phone"></i>
                         {{ $phone }}
                     </a>
                     @endif
 
                     @if($email !== '')
-                    <a href="mailto:{{ $email }}">
+                    <a class="notranslate" translate="no" href="mailto:{{ $email }}">
                         <i class="fa fa-envelope"></i>
                         {{ $email }}
                     </a>
@@ -90,12 +90,7 @@
         
         
 <!-- Language Toggle -->
-<div class="lang" id="languageToggle">
-    <span id="languageText">English</span>
-</div>
-
-<!-- Google Translate Container -->
-<div id="google_translate_element"></div>
+@include('partials.langButton')
         
         
         
@@ -126,6 +121,7 @@
 <!-- Mobile Header -->
   <header class="mobile-header d-lg-none d-flex">
     <a href="{{route('index')}}">  <img src="{{asset($site->logo())}}" alt="{{ $site->title }}" /></a>
+    @include('partials.langButton', ['class' => 'ms-auto me-3'])
     <div class="menu-btn" id="openMenu">
       <i class="fa fa-bars"></i>
     </div>

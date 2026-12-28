@@ -8,7 +8,7 @@
 @endphp
 <div class="expert-card">
   <div class="expert-head">
-    <span class="expert-avatar" aria-hidden="true">{{ $initials }}</span>
+    <span class="expert-avatar notranslate" translate="no" aria-hidden="true">{{ $initials }}</span>
     <div class="expert-id">
       <h4 title="{{ $ex['name'] }}">{{ $ex['name'] }}</h4>
       @if(!empty($ex['role']))<div class="role" title="{{ $ex['role'] }}">{{ $ex['role'] }}</div>@endif

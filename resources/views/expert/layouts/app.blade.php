@@ -37,7 +37,7 @@
     <!-- Google Fonts: IBM Plex Sans & Rubik (Frest Typography) + Hind Siliguri -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Rubik:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Rubik:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
     <!-- Icons: Boxicons (Frest signature icons) + FontAwesome + Material Icons -->
     <link rel="stylesheet" href="{{asset('public/libs/boxicons-2.1.4/css/boxicons.min.css')}}">
@@ -51,6 +51,7 @@
     <link rel="stylesheet" href="{{ asset(assetLinkExpert() . '/css/clean.css') }}">
     <link rel="stylesheet" href="{{ assetV(assetLinkExpert() . '/css/frest-theme.css') }}">
     @stack('css')
+    @include('partials.translate')
 </head>
 
 <body class="av-dashboard">
@@ -112,6 +113,7 @@
                 </form>
 
                 <div class="av-top-actions">
+                    @include('partials.langButton')
                     <a href="{{ route('index') }}" class="btn btn-outline-primary btn-sm d-none d-sm-inline-flex align-items-center gap-1" target="_blank">
                         <i class="bx bx-globe"></i> Visit Website
                     </a>

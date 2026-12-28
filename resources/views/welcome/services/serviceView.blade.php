@@ -254,7 +254,7 @@
                 <div class="ad-box ad-seller-card">
                     <h2 class="ad-section-title">Seller information</h2>
                     <div class="ad-seller-head">
-                        <div class="ad-seller-avatar">{{Str::upper(Str::substr($sellerName,0,1))}}</div>
+                        <div class="ad-seller-avatar notranslate" translate="no">{{Str::upper(Str::substr($sellerName,0,1))}}</div>
                         <div style="min-width:0;">
                             <div class="ad-seller-name">{{$sellerName}}</div>
                             <div class="ad-seller-tags">

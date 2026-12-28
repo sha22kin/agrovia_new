@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" class="agv-site">
     <head>
         
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -16,7 +16,7 @@
         
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
         <!-- Bootstrap CS CDN -->
         <link href="{{asset('public/libs/bootstrap-5.2.3/css/bootstrap.min.css')}}" rel="stylesheet" />
@@ -45,6 +45,7 @@
         <link rel="stylesheet" href="{{assetV('public/welcome/css/newStyle.css')}}" />
         <link rel="stylesheet" href="{{assetV('public/welcome/css/pageStyle.css')}}" />
         <link rel="stylesheet" href="{{assetV('public/welcome/css/adCard.css')}}" />
+        @include('partials.translate')
         
         
         
@@ -475,198 +476,6 @@ body {
         
         
 <script>
-    let googleTranslateReady = false;
-
-    /*
-    |--------------------------------------------------------------------------
-    | Google Translate Initialize
-    |--------------------------------------------------------------------------
-    */
-    function googleTranslateElementInit() {
-
-        new google.translate.TranslateElement({
-            pageLanguage: 'en',
-            includedLanguages: 'en,bn',
-            autoDisplay: false
-        }, 'google_translate_element');
-
-        googleTranslateReady = true;
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Get Google Translate Select
-    |--------------------------------------------------------------------------
-    */
-    function getTranslateSelect() {
-        return document.querySelector('.goog-te-combo');
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Change Language
-    |--------------------------------------------------------------------------
-    */
-    function changeLanguage(language) {
-
-        const select = getTranslateSelect();
-
-        if (!select) {
-            setTimeout(function () {
-                changeLanguage(language);
-            }, 300);
-
-            return;
-        }
-
-        select.value = language;
-
-        select.dispatchEvent(new Event('change'));
-
-        updateLanguageButton(language);
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Update Button Text
-    |--------------------------------------------------------------------------
-    */
-    function updateLanguageButton(language) {
-
-        const text = document.getElementById('languageText');
-
-        if (!text) {
-            return;
-        }
-
-        if (language === 'bn') {
-            text.textContent = 'বাংলা';
-        } else {
-            text.textContent = 'English';
-        }
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Language Toggle
-    |--------------------------------------------------------------------------
-    */
-    document.addEventListener('DOMContentLoaded', function () {
-
-        const languageToggle = document.getElementById('languageToggle');
-
-        if (!languageToggle) {
-            return;
-        }
-
-        languageToggle.addEventListener('click', function () {
-
-            let currentLanguage =
-                localStorage.getItem('siteLanguage') || 'en';
-
-            let newLanguage =
-                currentLanguage === 'en' ? 'bn' : 'en';
-
-            localStorage.setItem('siteLanguage', newLanguage);
-
-            changeLanguage(newLanguage);
-        });
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Restore Saved Language
-        |--------------------------------------------------------------------------
-        */
-        const savedLanguage =
-            localStorage.getItem('siteLanguage') || 'en';
-
-        updateLanguageButton(savedLanguage);
-
-        /*
-        |--------------------------------------------------------------------------
-        | Wait for Google Translate
-        |--------------------------------------------------------------------------
-        */
-        const translateChecker = setInterval(function () {
-
-            const select = getTranslateSelect();
-
-            if (select) {
-
-                clearInterval(translateChecker);
-
-                /*
-                | Default = English
-                */
-                if (savedLanguage === 'en') {
-                    select.value = 'en';
-                    select.dispatchEvent(new Event('change'));
-                }
-
-                /*
-                | Restore Bengali
-                */
-                if (savedLanguage === 'bn') {
-                    setTimeout(function () {
-                        changeLanguage('bn');
-                    }, 500);
-                }
-            }
-
-        }, 300);
-
-    });
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Hide Google Translate Banner Again
-    |--------------------------------------------------------------------------
-    */
-    function hideGoogleTranslateBar() {
-
-        const elements = document.querySelectorAll(
-            '.goog-te-banner-frame, iframe.goog-te-banner-frame'
-        );
-
-        elements.forEach(function (element) {
-            element.style.display = 'none';
-            element.style.visibility = 'hidden';
-            element.style.height = '0';
-        });
-
-        document.body.style.top = '0px';
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Continuously Hide Google Bar
-    |--------------------------------------------------------------------------
-    */
-    setInterval(function () {
-        hideGoogleTranslateBar();
-    }, 500);
-
-</script>
-
-<script
-    src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
-</script>
-        
-        
-        
-        
-        
-        
-        
-        
-        <script>
             $(document).ready(function() {
                 // $("#pageLoader").hide(); // Ensure the object is hidden initially
                 $("#pageLoader").fadeOut(2000); // Fades in over 2 seconds
