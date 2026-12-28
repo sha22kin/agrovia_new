@@ -165,7 +165,7 @@
 
 @endsection
 @push('js')
-<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+<script src="{{asset('public/libs/summernote-0.8.18/summernote-lite.min.js')}}"></script>
 <script>
       $('.summernote').summernote({
         placeholder: 'Write Content Here..',

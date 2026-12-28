@@ -37,8 +37,8 @@
      <link rel="stylesheet" type="text/css" href="{{asset(assetLinkAdmin().'/app-assets/css/pages/vertical-timeline.min.css')}}" />
      <!-- END: Page CSS-->
 
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css"/>
-     <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet" />
+     <link rel="stylesheet" href="{{asset('public/libs/font-awesome-6.0.0-beta2/css/all.min.css')}}"/>
+     <link href="{{asset('public/libs/summernote-0.8.18/summernote-lite.min.css')}}" rel="stylesheet" />
      <!-- BEGIN: Custom CSS-->
      <link rel="stylesheet" type="text/css" href="{{asset(assetLinkAdmin().'/app-assets/css/tag-editor.css')}}" />
      <link rel="stylesheet" type="text/css" href="{{asset(assetLinkAdmin().'/app-assets/css/style.css')}}" />
@@ -234,16 +234,16 @@
      <!-- END: Theme JS-->
      
      <!-- Drag dropable data  -->
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="{{asset('public/libs/jquery-ui-1.12.1/jquery-ui.js')}}"></script>
 
     <script src="{{asset(assetLinkAdmin().'/app-assets/js/printThis.js')}}"></script>
     <!-- JavaScript Bundle with Popper -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js" integrity="sha384-QJHtvGhmr9XOIpI6YVutG+2QOK9T+ZnN4kzFN1RtK3zEFEIsxhlmWl5/YESvpZ13" crossorigin="anonymous"></script>
+<script src="{{asset('public/libs/bootstrap-5.1.3/js/bootstrap.min.js')}}"></script>
      <!-- BEGIN: Page JS-->
      <script src="{{asset(assetLinkAdmin().'/app-assets/js/scripts/cards/card-statistics.min.js')}}"></script>
      <script src="{{asset(assetLinkAdmin().'/app-assets/js/scripts/forms/select/form-select2.min.js')}}"></script>
      <script src="{{asset(assetLinkAdmin().'/app-assets/js/tag-editor.js')}}"></script>
-     <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+     <script src="{{asset('public/libs/summernote-0.8.18/summernote-lite.min.js')}}"></script>
      <!-- END: Page JS-->
      
      <script type="text/javascript">

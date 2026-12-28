@@ -45,10 +45,10 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Rubik:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Icons: Boxicons (Frest signature icons) + FontAwesome + Material Icons -->
-    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{{asset('public/libs/boxicons-2.1.4/css/boxicons.min.css')}}">
+    <link href="{{asset('public/libs/bootstrap-5.3.3/css/bootstrap.min.css')}}" rel="stylesheet">
+    <link href="{{asset('public/libs/font-awesome-6.5.2/css/all.min.css')}}" rel="stylesheet">
+    <link href="{{asset('public/libs/material-icons/material-icons.css')}}" rel="stylesheet">
 
     <!-- Stylesheets: Legacy compatibility + Clean + Frest Theme -->
     <link rel="stylesheet" href="{{ asset(assetLinkBuyer() . '/css/dashboard.css') }}">

@@ -2,7 +2,7 @@
      The cropped square is sent to the profile photo route, which keeps it as a WebP in the media table. --}}
 @php $photoRole = request()->routeIs('seller.*') ? 'seller' : (request()->routeIs('expert.*') ? 'expert' : 'buyer'); @endphp
 @push('css')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+<link rel="stylesheet" href="{{asset('public/libs/cropperjs-1.6.2/cropper.min.css')}}">
 @endpush
 
 <div class="modal fade" id="photoModal" tabindex="-1" data-bs-backdrop="static">
@@ -32,7 +32,7 @@
 </div>
 
 @push('js')
-<script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+<script src="{{asset('public/libs/cropperjs-1.6.2/cropper.min.js')}}"></script>
 <script>
   (function () {
     var input = document.getElementById('photoInput');

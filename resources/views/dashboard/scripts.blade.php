@@ -1,6 +1,6 @@
 {{-- Scripts shared by the buyer and seller layouts: district -> thana/city select and CSRF for ajax. --}}
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{asset('public/libs/jquery-3.6.4/jquery.min.js')}}"></script>
+<script src="{{asset('public/libs/bootstrap-5.3.3/js/bootstrap.bundle.min.js')}}"></script>
 <script>
   $.ajaxSetup({headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}});
 

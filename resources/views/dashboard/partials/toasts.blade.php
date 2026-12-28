@@ -16,7 +16,7 @@
     $toasts[] = ['type' => 'error', 'message' => $errors->first().($errors->count() > 1 ? ' (+'.($errors->count() - 1).' more)' : '')];
   }
 @endphp
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="{{asset('public/libs/sweetalert2-11.26.40/sweetalert2.all.min.js')}}"></script>
 <script>
   (function () {
     var queue = [];
